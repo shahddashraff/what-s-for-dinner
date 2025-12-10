@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Exo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav class="navbar p-0">
+      <div class="w-100 d-flex justify-content-between align-items-center px-5">
+        <div class="icon d-flex align-items-center gap-3">
+          <i class="fa-solid fa-utensils"></i>
+          <div>
+            <h1 class="mt-3 mb-0">What's For Dinner</h1>
+            <p class="mb-3 gray">Your daily meal inspiration</p>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+          <ul class="list-unstyled d-flex gap-4 gr icons m-3">
+            <li><i class="fa-solid fa-bookmark"></i></li>
+            <li><i class="fa-solid fa-clock-rotate-left"></i></li>
+            <li><i class="fa-solid fa-gear"></i></li>
+          </ul>
+          <div class="profile d-flex align-items-center">
+            <img src="images/avatar-4.jpg" />
+          </div>
+        </div>
+      </div>
+    </nav>
+   <section class="py-5">
+  <div class="card-container">
+    <div class="card border-0 rounded-4 shadow-sm overflow-hidden ">
+      <div class="row g-0">
+        <div class="col-md-6 position-relative">
+          <div class="recipe-img">
+            <img id="recipeImg" src="images/taco.avif"  />
+          </div>
+
+          <div class="badge rate position-absolute">
+            <i class="fa-solid fa-star text-warning"></i>
+            <span id="rating" class="text-black number">4.6 </span>
+              <span class="gray review" id="number">(278 reviews)</span>
+            
+          </div>
+         </div>
+          <div class="info-box">
+            <div class="row text-center">
+              <div class="col-md-4">
+                <div><i class="fas fa-clock "></i></div>
+                <div class="prep gray">Prep Time</div>
+                <div id="prepTime" class="fw-bold">15 min</div>
+              </div>
+
+              <div class="col-md-4">
+                <div><i class="fa-solid fa-fire-burner"></i></div>
+                <div class="prep gray">Cook Time</div>
+                <div id="cookTime" class="fw-bold">20 min</div>
+              </div>
+
+              <div class="col-md-4">
+                <div><i class="fa-solid fa-users"></i></div>
+                <div class="prep gray">Servings</div>
+                <div id="serve" class="fw-bold">4 people</div>
+              </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+          <div class="py-5 mx-3">
+            <span id="defeculty" class="badge rounded-pill green mx-3">Easy</span>
+            <span id="type" class="badge rounded-pill blue">American</span>
+            <div class="d-flex justify-content-between ">
+             <div>
+            <h3 id="recipeName" class=" rec-name mt-2 ">Beef Tacos</h3>
+            <p id="recipeDescription" class="rec-par mt-2 gray">Flavorful Mexican tacos with seasoned ground beef</p>
+            </div>
+           <div class="save d-flex gap-2 ">
+             <button ><i class="fa-solid fa-bookmark"></i></button>
+            <button ><i class="fa-solid fa-share-nodes"></i></button>
+            </div>
+            </div>
+            <div id="warningBox" class=" warning-box d-none mb-3" role="alert">
+              <div class="d-flex ">
+                <div class="mx-2">
+                  <i class="fas fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                  <span class="mb-1">
+                    Extended Preparation Time
+                  </span>
+                  <p class="mb-0  fs-6">
+                    This recipe requires more than 45 minutes to prepare.
+                    Plan accordingly!
+                  </p>
+                </div>
+              </div>
+            </div>
+     <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
+  <li class="nav-item">
+    <button class="nav-link active" onclick="showTab('ingredients')" id="ingred-tab" data-bs-toggle="tab" data-bs-target="#ingred-tab-pane" type="button" role="tab" aria-controls="ingred-tab-pane" aria-selected="true"> <i class="fa-solid fa-list me-2"></i>Ingredients</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" onclick="showTab('instructions')" id="ins-tab" data-bs-toggle="tab" data-bs-target="#ins-tab-pane" type="button" role="tab" aria-controls="ins-tab-pane" aria-selected="false"> <i class="fa-solid fa-book-open"></i>Instructions</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" onclick="showTab('nutrition')" id="nutri-tab" data-bs-toggle="tab" data-bs-target="#nutri-tab-pane" type="button" role="tab" aria-controls="nutri-tab-pane" aria-selected="false"><i class="fa-solid fa-chart-pie"></i>Nutrition</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" onclick="showTab('tips')" id="tip-tab" data-bs-toggle="tab" data-bs-target="#tip-tab-pane" type="button" role="tab" aria-controls="tip-tab-pane" aria-selected="false">  <i class="fas fa-lightbulb me-2"></i>Chef's Tips</button>
+  </li>
+</ul>
+<div class="tab-content" id="myTabContent">
+  <div class="tab-pane fade show active" id="ingred-tab-pane" role="tabpanel" aria-labelledby="ingred-tab" tabindex="0">
+    <div id="ingredientsList">
+      <div class="ingrd">
+        <div class="d-flex gap-2 mt-3 align-items-center">
+            <span class="circle">1</span>
+        <p class="mb-0">500g ground beef</p>
+         </div>
+         <div class="d-flex gap-2 mt-3 align-items-center">
+        <span class="circle">2</span>
+        <p class="mb-0">8 taco shells</p>
+         </div>
+           <div class="d-flex gap-2 mt-3 align-items-center">
+        <span class="circle">3</span>
+        <p class="mb-0">1 onion, diced</p>
+         </div>
+           <div class="d-flex gap-2 mt-3 align-items-center">
+        <span class="circle">4</span>
+        <p class="mb-0">2 tablespoons taco seasoning</p>
+         </div>
+           <div class="d-flex gap-2 mt-3 align-items-center">
+        <span class="circle">5</span>
+        <p class="mb-0">Shredded lettuce</p>
+         </div>
+           <div class="d-flex gap-2 mt-3 align-items-center">
+        <span class="circle">6</span>
+        <p class="mb-0">Diced tomatoes</p>
+         </div>
+           <div class="d-flex gap-2 mt-3 align-items-center">
+        <span class="circle">7</span>
+        <p class="mb-0">Shredded cheddar cheese</p>
+         </div>
+           <div class="d-flex gap-2 mt-3 align-items-center">
+        <span class="circle">8</span>
+        <p class="mb-0">Sour cream</p>
+         </div>
+           <div class="d-flex gap-2 mt-3 align-items-center">
+        <span class="circle">9</span>
+        <p class="mb-0">Salsa</p>
+         </div>
+           
+    
+      </div>
+    </div>
+  </div>
+  <div class="tab-pane fade" id="ins-tab-pane" role="tabpanel" aria-labelledby="ins-tab" tabindex="0">
+    <div class="inst" id="instructionsList">
+       <div class="d-flex gap-2 mt-3 align-items-center">
+            <span class="square">1</span>
+        <p class="mb-0">Heat a large skillet over medium-high heat. Cook ground beef until browned.</p>
+         </div>
+          <div class="d-flex gap-2 mt-3 align-items-center">
+            <span class="square">2</span>
+        <p class="mb-0">Add diced onion and cook until softened, about 5 minutes.</p>
+         </div>
+          <div class="d-flex gap-2 mt-3 align-items-center">
+            <span class="square">3</span>
+        <p class="mb-0">Stir in taco seasoning and 1/2 cup water. Simmer for 10 minutes.</p>
+         </div>
+          <div class="d-flex gap-2 mt-3 align-items-center">
+            <span class="square">4</span>
+        <p class="mb-0">Warm taco shells according to package directions.</p>
+         </div>
+          <div class="d-flex gap-2 mt-3 align-items-center">
+            <span class="square">5</span>
+        <p class="mb-0">Fill each shell with seasoned beef.</p>
+         </div>
+          <div class="d-flex gap-2 mt-3 align-items-center">
+            <span class="square">6</span>
+        <p class="mb-0">Top with lettuce, tomatoes, cheese, sour cream, and salsa. Serve immediately.</p>
+         </div>
+    </div>
+  </div>
+  <div class="tab-pane fade" id="nutri-tab-pane" role="tabpanel" aria-labelledby="nutri-tab" tabindex="0">
+    <div class="row p-4 g-3 icn " id="nutrition">
+        <div class="col-md-6">
+            <div class="d-flex justify-content-between align-items-center nutri" >
+                <div><i class="fa-solid fa-fire mx-2 "></i>
+                <span>Calories</span>
+            </div> 
+                <div class=" fw-bold  ">420 kcal</div>
+            </div>
+        </div>
+         <div class="col-md-6">
+            <div class="d-flex justify-content-between align-items-center nutri">
+                <div><i class="fa-solid fa-dumbbell"></i>
+                <span>Protein</span>
+            </div> 
+                <div class=" fw-bold"> 26g</div>
+            </div>
+        </div>
+         <div class="col-md-6">
+            <div class="d-flex justify-content-between align-items-center nutri">
+                <div><i class="fa-solid fa-wheat-awn"></i>
+                <span>Carbohydrates</span>
+            </div> 
+                <div class=" fw-bold"> 32g</div>
+            </div>
+        </div>
+         <div class="col-md-6">
+            <div class="d-flex justify-content-between align-items-center nutri">
+                <div><i class="fa-solid fa-droplet"></i>
+                <span>Fat</span>
+            </div> 
+                <div class=" fw-bold"> 20g</div>
+            </div>
+        </div>
+         <div class="col-md-6">
+            <div class="d-flex justify-content-between align-items-center nutri">
+                <div><i class="fa-solid fa-seedling"></i>
+                <span>Fiber</span>
+            </div> 
+                <div class=" fw-bold"> 4g</div>
+            </div>
+        </div>
+         <div class="col-md-6">
+            <div class="d-flex justify-content-between align-items-center nutri">
+                <div><i class="fa-solid fa-cube"></i>
+                <span>Sodium</span>
+            </div> 
+                <div class=" fw-bold"> 780mg</div>
+            </div>
+        </div>
+    </div>
+  </div> 
+  <div class="tab-pane fade" id="tip-tab-pane" role="tabpanel" aria-labelledby="tip-tab" tabindex="0">
+   <div class="row g-3 p-4" id="tipsList">
+    <div class="col-md-12">
+        <div class="p-4 rec" >
+            <i class=" fa-solid fa-check  mx-1"></i>
+            <span class="gr">Drain excess fat from beef for healthier tacos</span>
+        </div>
+    </div>
+     <div class="col-md-12">
+        <div class="p-4 rec">
+            <i class=" fa-solid fa-check  mx-1"></i>
+            <span class="gr">Warm shells in oven for better texture</span>
+        </div>
+    </div>
+     <div class="col-md-12">
+        <div class="p-4 rec">
+            <i class=" fa-solid fa-check  mx-1"></i>
+            <span class="gr">Prepare all toppings before cooking beef</span>
+        </div>
+    </div>
+     <div class="col-md-12">
+        <div class="p-4 rec">
+            <i class=" fa-solid fa-check  mx-1"></i>
+            <span class="gr">Use ground turkey for a lighter option</span>
+        </div>
+    </div>
+   </div>
+  </div>
+</div>
+    <div class="line"></div>
+     <button onclick="getRandomRecipe()" class="btn repeat-btn  mt-4 fw-bold">
+    <i class="fa-solid fa-rotate mx-1"></i></i>Try Another Recipe</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> 
+
+    <script src="js/index.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
